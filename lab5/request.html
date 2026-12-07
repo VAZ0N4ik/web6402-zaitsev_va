@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Заявка на анализ МРТ-исследования">
+  <title>NeuroScan — заявка на анализ</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/request.js" defer></script>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="index.html">
+        <img src="img/logo.svg" alt="" width="36" height="36">
+        <span>Neuro<span class="logo__accent">Scan</span></span>
+      </a>
+      <nav class="nav" aria-label="Главное меню">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html">Главная</a></li>
+          <li><a class="nav__link" href="mri.html">МРТ</a></li>
+          <li><a class="nav__link" href="pipeline.html">Как это работает</a></li>
+          <li><a class="nav__link nav__link_active" href="request.html" aria-current="page">Заявка</a></li>
+          <li><a class="nav__link" href="queue.html">Очередь</a></li>
+          <li><a class="nav__link" href="about.html">Об авторе</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container page-head">
+      <p class="tag">// отправить исследование</p>
+      <h1>Заявка на анализ</h1>
+      <p class="lead">
+        Заполните форму, и модель проверит исследование на метастазы.
+        Отчёт с найденными очагами придёт на указанную почту.
+      </p>
+    </section>
+
+    <!-- Форма: 6 типов полей — text, email, date, radio, checkbox, textarea.
+         novalidate отключает всплывающие сообщения браузера: поля проверяет js/request.js
+         и пишет подсказки в .form__hint под каждым полем -->
+    <div class="container section">
+      <form class="form card" id="request-form" novalidate>
+        <div class="form__row">
+          <div class="form__field">
+            <label class="form__label" for="doctor">ФИО врача</label>
+            <input class="form__input" id="doctor" type="text" name="doctor" placeholder="Иванов И.И." required aria-describedby="doctor-hint">
+            <p class="form__hint" id="doctor-hint"></p>
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="email">E-mail для отчёта</label>
+            <input class="form__input" id="email" type="email" name="email" placeholder="doctor@clinic.ru" required aria-describedby="email-hint">
+            <p class="form__hint" id="email-hint"></p>
+          </div>
+        </div>
+
+        <div class="form__row">
+          <div class="form__field">
+            <label class="form__label" for="exam-date">Дата исследования</label>
+            <input class="form__input" id="exam-date" type="date" name="exam-date" required aria-describedby="exam-date-hint">
+            <p class="form__hint" id="exam-date-hint"></p>
+          </div>
+          <fieldset class="form__group">
+            <legend class="form__legend">Срочность</legend>
+            <label class="form__option"><input class="form__check" type="radio" name="priority" value="планово" checked> Планово</label>
+            <label class="form__option"><input class="form__check" type="radio" name="priority" value="срочно"> Срочно</label>
+          </fieldset>
+        </div>
+
+        <div class="form__field">
+          <fieldset class="form__group" aria-describedby="sequences-hint">
+            <legend class="form__legend">Какие последовательности есть в архиве</legend>
+            <label class="form__option"><input class="form__check" type="checkbox" name="sequences" value="T1"> T1</label>
+            <label class="form__option"><input class="form__check" type="checkbox" name="sequences" value="T1-CE" checked> T1-CE</label>
+            <label class="form__option"><input class="form__check" type="checkbox" name="sequences" value="T2"> T2</label>
+            <label class="form__option"><input class="form__check" type="checkbox" name="sequences" value="FLAIR"> FLAIR</label>
+          </fieldset>
+          <p class="form__hint" id="sequences-hint"></p>
+        </div>
+
+        <div class="form__field">
+          <label class="form__label" for="comment">Комментарий</label>
+          <textarea class="form__input" id="comment" name="comment" rows="4" placeholder="Например: контроль после лечения" aria-describedby="comment-hint"></textarea>
+          <p class="form__hint" id="comment-hint"></p>
+        </div>
+
+        <div class="form__field">
+          <label class="form__option">
+            <input class="form__check" type="checkbox" name="consent" required aria-describedby="consent-hint">
+            Согласен на обработку персональных данных
+          </label>
+          <p class="form__hint" id="consent-hint"></p>
+        </div>
+
+        <button class="form__submit button" type="submit">Отправить на анализ</button>
+        <p class="form__status" id="form-status"></p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footer__text">© 2026 Зайцев&nbsp;В.А., группа 6402-010302D · Лабораторная работа №5 по web-программированию</p>
+      <p class="footer__text"><a href="https://github.com/VAZ0N4ik/web6402-zaitsev_va" target="_blank" rel="noopener">Репозиторий на GitHub</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

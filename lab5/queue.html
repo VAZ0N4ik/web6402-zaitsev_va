@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Очередь исследований на анализ и готовые отчёты">
+  <title>NeuroScan — очередь анализов</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/queue.js" defer></script>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="index.html">
+        <img src="img/logo.svg" alt="" width="36" height="36">
+        <span>Neuro<span class="logo__accent">Scan</span></span>
+      </a>
+      <nav class="nav" aria-label="Главное меню">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html">Главная</a></li>
+          <li><a class="nav__link" href="mri.html">МРТ</a></li>
+          <li><a class="nav__link" href="pipeline.html">Как это работает</a></li>
+          <li><a class="nav__link" href="request.html">Заявка</a></li>
+          <li><a class="nav__link nav__link_active" href="queue.html" aria-current="page">Очередь</a></li>
+          <li><a class="nav__link" href="about.html">Об авторе</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container page-head">
+      <p class="tag">// мониторинг</p>
+      <h1>Очередь анализов</h1>
+      <p class="lead">
+        Какие исследования ждут модель, какое она обрабатывает прямо сейчас и сколько очагов нашла в готовых.
+        Таблица загружается с сервера и сама обновляется раз в&nbsp;5&nbsp;минут.
+      </p>
+    </section>
+
+    <!-- Строки таблицы создаёт js/queue.js из ответа сервера -->
+    <section class="container section queue">
+      <div class="queue__bar">
+        <p class="queue__status" id="queue-status" aria-live="polite">Загружаем данные…</p>
+        <button class="button button_ghost" id="queue-refresh" type="button">Обновить сейчас</button>
+      </div>
+      <div class="data-table data-table_queue">
+        <table class="data-table__table">
+          <caption class="data-table__caption">Исследования в очереди и готовые отчёты</caption>
+          <thead>
+            <tr>
+              <th class="data-table__cell data-table__cell_head data-table__cell_num" scope="col">№</th>
+              <th class="data-table__cell data-table__cell_head" scope="col">Врач</th>
+              <th class="data-table__cell data-table__cell_head" scope="col">Дата исследования</th>
+              <th class="data-table__cell data-table__cell_head" scope="col">Последовательности</th>
+              <th class="data-table__cell data-table__cell_head" scope="col">Статус</th>
+              <th class="data-table__cell data-table__cell_head data-table__cell_num" scope="col">Очагов</th>
+            </tr>
+          </thead>
+          <tbody id="queue-body">
+            <tr class="data-table__row">
+              <td class="data-table__cell data-table__cell_message" colspan="6">Загружаем данные…</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footer__text">© 2026 Зайцев&nbsp;В.А., группа 6402-010302D · Лабораторная работа №5 по web-программированию</p>
+      <p class="footer__text"><a href="https://github.com/VAZ0N4ik/web6402-zaitsev_va" target="_blank" rel="noopener">Репозиторий на GitHub</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
