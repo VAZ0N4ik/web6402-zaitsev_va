@@ -653,9 +653,26 @@ abbr[title] {
   border-color: var(--accent);
 }
 
-/* Красная рамка, только когда пользователь уже что-то ввёл неправильно, а не сразу при загрузке */
-.form__input:user-invalid {
+/* Красную рамку ставит JS, когда проверка поля не прошла.
+   Второй селектор нужен, чтобы рамка оставалась красной и в фокусе */
+.form__input_invalid,
+.form__input_invalid:focus {
   border-color: var(--lesion);
+}
+
+/* Подсказка под полем: обычный серый текст, а с модификатором _error — текст ошибки */
+.form__hint {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.form__hint:empty {
+  display: none;
+}
+
+.form__hint_error {
+  color: var(--lesion);
 }
 
 /* Группа переключателей: рамку fieldset убираем, варианты ставим в строку */
@@ -702,6 +719,10 @@ abbr[title] {
 
 .form__status:empty {
   display: none;
+}
+
+.form__status_error {
+  color: var(--lesion);
 }
 
 

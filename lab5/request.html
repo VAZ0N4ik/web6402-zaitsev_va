@@ -39,25 +39,30 @@
       </p>
     </section>
 
-    <!-- Форма: 6 типов полей — text, email, date, radio, checkbox, textarea -->
+    <!-- Форма: 6 типов полей — text, email, date, radio, checkbox, textarea.
+         novalidate отключает всплывающие сообщения браузера: поля проверяет js/request.js
+         и пишет подсказки в .form__hint под каждым полем -->
     <div class="container section">
-      <form class="form card" id="request-form">
+      <form class="form card" id="request-form" novalidate>
         <div class="form__row">
-          <label class="form__field">
-            <span class="form__label">ФИО врача</span>
-            <input class="form__input" type="text" name="doctor" placeholder="Иванов И.И." required>
-          </label>
-          <label class="form__field">
-            <span class="form__label">E-mail для отчёта</span>
-            <input class="form__input" type="email" name="email" placeholder="doctor@clinic.ru" required>
-          </label>
+          <div class="form__field">
+            <label class="form__label" for="doctor">ФИО врача</label>
+            <input class="form__input" id="doctor" type="text" name="doctor" placeholder="Иванов И.И." required aria-describedby="doctor-hint">
+            <p class="form__hint" id="doctor-hint"></p>
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="email">E-mail для отчёта</label>
+            <input class="form__input" id="email" type="email" name="email" placeholder="doctor@clinic.ru" required aria-describedby="email-hint">
+            <p class="form__hint" id="email-hint"></p>
+          </div>
         </div>
 
         <div class="form__row">
-          <label class="form__field">
-            <span class="form__label">Дата исследования</span>
-            <input class="form__input" type="date" name="exam-date" required>
-          </label>
+          <div class="form__field">
+            <label class="form__label" for="exam-date">Дата исследования</label>
+            <input class="form__input" id="exam-date" type="date" name="exam-date" required aria-describedby="exam-date-hint">
+            <p class="form__hint" id="exam-date-hint"></p>
+          </div>
           <fieldset class="form__group">
             <legend class="form__legend">Срочность</legend>
             <label class="form__option"><input class="form__check" type="radio" name="priority" value="планово" checked> Планово</label>
@@ -65,23 +70,30 @@
           </fieldset>
         </div>
 
-        <fieldset class="form__group">
-          <legend class="form__legend">Какие последовательности есть в архиве</legend>
-          <label class="form__option"><input class="form__check" type="checkbox" name="sequences" value="T1"> T1</label>
-          <label class="form__option"><input class="form__check" type="checkbox" name="sequences" value="T1-CE" checked> T1-CE</label>
-          <label class="form__option"><input class="form__check" type="checkbox" name="sequences" value="T2"> T2</label>
-          <label class="form__option"><input class="form__check" type="checkbox" name="sequences" value="FLAIR"> FLAIR</label>
-        </fieldset>
+        <div class="form__field">
+          <fieldset class="form__group" aria-describedby="sequences-hint">
+            <legend class="form__legend">Какие последовательности есть в архиве</legend>
+            <label class="form__option"><input class="form__check" type="checkbox" name="sequences" value="T1"> T1</label>
+            <label class="form__option"><input class="form__check" type="checkbox" name="sequences" value="T1-CE" checked> T1-CE</label>
+            <label class="form__option"><input class="form__check" type="checkbox" name="sequences" value="T2"> T2</label>
+            <label class="form__option"><input class="form__check" type="checkbox" name="sequences" value="FLAIR"> FLAIR</label>
+          </fieldset>
+          <p class="form__hint" id="sequences-hint"></p>
+        </div>
 
-        <label class="form__field">
-          <span class="form__label">Комментарий</span>
-          <textarea class="form__input" name="comment" rows="4" placeholder="Например: контроль после лечения"></textarea>
-        </label>
+        <div class="form__field">
+          <label class="form__label" for="comment">Комментарий</label>
+          <textarea class="form__input" id="comment" name="comment" rows="4" placeholder="Например: контроль после лечения" aria-describedby="comment-hint"></textarea>
+          <p class="form__hint" id="comment-hint"></p>
+        </div>
 
-        <label class="form__option">
-          <input class="form__check" type="checkbox" name="consent" required>
-          Согласен на обработку персональных данных
-        </label>
+        <div class="form__field">
+          <label class="form__option">
+            <input class="form__check" type="checkbox" name="consent" required aria-describedby="consent-hint">
+            Согласен на обработку персональных данных
+          </label>
+          <p class="form__hint" id="consent-hint"></p>
+        </div>
 
         <button class="form__submit button" type="submit">Отправить на анализ</button>
         <p class="form__status" id="form-status"></p>
