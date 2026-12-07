@@ -1,0 +1,69 @@
+{
+  "/queue": {
+    "get": {
+      "items": [
+        {
+          "id": 1047,
+          "doctor": "Соколова Е.А.",
+          "examDate": "2026-12-07",
+          "sequences": ["T1", "T1-CE", "T2", "FLAIR"],
+          "status": "queued",
+          "progress": 0,
+          "lesions": null
+        },
+        {
+          "id": 1046,
+          "doctor": "Громов П.Н.",
+          "examDate": "2026-12-06",
+          "sequences": ["T1-CE", "FLAIR"],
+          "status": "queued",
+          "progress": 0,
+          "lesions": null
+        },
+        {
+          "id": 1045,
+          "doctor": "Белова И.В.",
+          "examDate": "2026-12-06",
+          "sequences": ["T1", "T1-CE", "FLAIR"],
+          "status": "processing",
+          "progress": 60,
+          "lesions": null
+        },
+        {
+          "id": 1044,
+          "doctor": "Соколова Е.А.",
+          "examDate": "2026-12-05",
+          "sequences": ["T1-CE"],
+          "status": "done",
+          "progress": 100,
+          "lesions": 0
+        },
+        {
+          "id": 1043,
+          "doctor": "Тарасов Д.М.",
+          "examDate": "2026-12-04",
+          "sequences": ["T1", "T1-CE", "T2", "FLAIR"],
+          "status": "done",
+          "progress": 100,
+          "lesions": 3
+        },
+        {
+          "id": 1042,
+          "doctor": "Белова И.В.",
+          "examDate": "2026-12-03",
+          "sequences": ["T1-CE", "T2"],
+          "status": "done",
+          "progress": 100,
+          "lesions": 1
+        }
+      ]
+    }
+  },
+  "/requests": {
+    "post": {
+      "id": 1048,
+      "status": "queued",
+      "message": "Заявка №1048 принята и поставлена в очередь"
+    }
+  }
+}
