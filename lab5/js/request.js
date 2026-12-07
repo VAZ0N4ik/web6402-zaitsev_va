@@ -105,8 +105,12 @@ const fields = {
     },
 };
 
+// Адрес мок-сервера: mock-json-server запускается из папки lab5 (как — написано в ReadMe)
+const SERVER_URL = 'http://localhost:8000';
+
 const form = document.querySelector('#request-form');
 const formStatus = document.querySelector('#form-status');
+const submitButton = form.querySelector('.form__submit');
 
 // Пишет под полем ошибку (красным) или обычную подсказку, если ошибки нет
 function showHint(name, error) {
@@ -133,6 +137,20 @@ function showStatus(text, isError) {
     formStatus.classList.toggle('form__status_error', isError);
 }
 
+// Отправляет заявку POST-запросом в формате JSON и возвращает ответ сервера
+async function sendRequest(request) {
+    const response = await fetch(`${SERVER_URL}/requests`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(request),
+    });
+    // ответы 404 или 500 fetch ошибкой не считает, поэтому статус проверяем сами
+    if (!response.ok) {
+        throw new Error(`сервер ответил ${response.status}`);
+    }
+    return response.json();
+}
+
 // При загрузке под всеми полями обычные подсказки
 for (const name in fields) {
     showHint(name, '');
@@ -147,7 +165,7 @@ form.addEventListener('input', (event) => {
     }
 });
 
-form.addEventListener('submit', (event) => {
+form.addEventListener('submit', async (event) => {
     event.preventDefault();
 
     // Перед отправкой проверяем все поля: часть из них пользователь мог вообще не трогать
@@ -173,5 +191,24 @@ form.addEventListener('submit', (event) => {
         data.get('comment').trim(),
     );
     request.print();
-    showStatus('Заявка сформирована, данные выведены в консоль (F12 → Console).', false);
+
+    // Пока ждём ответ, кнопку блокируем, чтобы заявку не отправили дважды
+    submitButton.disabled = true;
+    showStatus('Отправляем заявку…', false);
+    try {
+        const answer = await sendRequest(request);
+        console.log('Ответ сервера:', answer);
+        showStatus(`${answer.message}. Отчёт придёт на ${request.email}`, false);
+        form.reset();
+        for (const name in fields) {
+            showHint(name, '');
+        }
+    } catch (error) {
+        // TypeError бросает сам fetch, когда сервер не запущен или нет сети
+        const reason = error instanceof TypeError ? 'сервер не отвечает' : error.message;
+        console.error('Не удалось отправить заявку:', error);
+        showStatus(`Не удалось отправить заявку: ${reason}. Попробуйте ещё раз`, true);
+    } finally {
+        submitButton.disabled = false;
+    }
 });

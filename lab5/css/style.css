@@ -201,6 +201,14 @@ abbr[title] {
   background: none;
 }
 
+/* Пока ждём ответ сервера, кнопка заблокирована и не «подпрыгивает» */
+.button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+  transform: none;
+  box-shadow: none;
+}
+
 
 /* ---------- 4. Шапка, логотип, меню ---------- */
 
