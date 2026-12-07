@@ -759,6 +759,7 @@ abbr[title] {
 .data-table__cell {
   padding: 12px 18px;
   border-bottom: 1px solid var(--border);
+  text-align: left;
   vertical-align: middle;
 }
 
@@ -781,20 +782,34 @@ abbr[title] {
   border-bottom: none;
 }
 
-/* Выравнивание: 1-й и 3-й столбцы — по левому краю, 2-й — по центру, 4-й — по правому */
-.data-table__cell:nth-child(1),
-.data-table__cell:nth-child(3) {
-  text-align: left;
-}
-
-.data-table__cell:nth-child(2) {
+/* Таблица режимов на странице МРТ (модификатор блока _modes):
+   1-й и 3-й столбцы по левому краю (как у всех ячеек), 2-й — по центру, 4-й — по правому */
+.data-table_modes .data-table__cell:nth-child(2) {
   text-align: center;
   white-space: nowrap;
 }
 
-.data-table__cell:nth-child(4) {
+.data-table_modes .data-table__cell:nth-child(4) {
   text-align: right;
   font-family: var(--mono);
+}
+
+/* Таблица очереди: строки не переносятся, на телефоне таблица просто прокручивается вбок */
+.data-table_queue .data-table__cell {
+  white-space: nowrap;
+}
+
+/* Числа — по правому краю и моноширинным шрифтом, чтобы цифры стояли друг под другом */
+.data-table__cell_num {
+  text-align: right;
+  font-family: var(--mono);
+}
+
+/* Одна ячейка на всю строку: «загружаем», «нет данных», «очередь пуста» */
+.data-table__cell_message {
+  padding: 28px 18px;
+  text-align: center;
+  color: var(--muted);
 }
 
 /* Строка с главной последовательностью */
@@ -829,7 +844,78 @@ abbr[title] {
 }
 
 
-/* ---------- 11. Подвал ---------- */
+/* ---------- 11. Очередь анализов ---------- */
+
+/* Над таблицей строка: слева состояние загрузки, справа кнопка */
+.queue__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 16px;
+}
+
+.queue__status {
+  margin: 0;
+  color: var(--muted);
+}
+
+.queue__status_error {
+  font-weight: 600;
+  color: var(--lesion);
+}
+
+/* Статус исследования — «таблетка», цвет задаёт модификатор */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge_queued {
+  color: var(--muted);
+  background-color: var(--border);
+}
+
+.badge_processing {
+  color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+.badge_done {
+  color: var(--on-accent);
+  background-color: var(--accent);
+}
+
+/* Мигающая точка: модель работает прямо сейчас */
+.badge_processing::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+  border-radius: 50%;
+  vertical-align: 1px;
+  background-color: var(--accent);
+  animation: badge-blink 1.2s ease-in-out infinite;
+}
+
+@keyframes badge-blink {
+  50% { opacity: 0.2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge_processing::before {
+    animation: none;
+  }
+}
+
+
+/* ---------- 12. Подвал ---------- */
 
 .footer {
   margin-top: 40px;
@@ -845,7 +931,7 @@ abbr[title] {
 }
 
 
-/* ---------- 12. Адаптив: узкие экраны (телефоны) ---------- */
+/* ---------- 13. Адаптив: узкие экраны (телефоны) ---------- */
 
 @media (max-width: 760px) {
   .header {
