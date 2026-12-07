@@ -36,7 +36,7 @@
       <h1>Очередь анализов</h1>
       <p class="lead">
         Какие исследования ждут модель, какое она обрабатывает прямо сейчас и сколько очагов нашла в готовых.
-        Таблица загружается с сервера.
+        Таблица загружается с сервера и сама обновляется раз в&nbsp;5&nbsp;минут.
       </p>
     </section>
 
@@ -44,6 +44,7 @@
     <section class="container section queue">
       <div class="queue__bar">
         <p class="queue__status" id="queue-status" aria-live="polite">Загружаем данные…</p>
+        <button class="button button_ghost" id="queue-refresh" type="button">Обновить сейчас</button>
       </div>
       <div class="data-table data-table_queue">
         <table class="data-table__table">

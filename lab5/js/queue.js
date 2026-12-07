@@ -1,5 +1,6 @@
-// Очередь анализов: таблица загружается с мок-сервера GET-запросом
+// Очередь анализов: таблица загружается с мок-сервера GET-запросом и обновляется раз в 5 минут
 const SERVER_URL = 'http://localhost:8000';
+const REFRESH_MS = 5 * 60 * 1000;
 
 const STATUS_NAMES = {
     queued: 'В очереди',
@@ -9,9 +10,16 @@ const STATUS_NAMES = {
 
 const queueBody = document.querySelector('#queue-body');
 const queueStatus = document.querySelector('#queue-status');
+const refreshButton = document.querySelector('#queue-refresh');
 
 // Время последней удачной загрузки: пока его нет, в таблице нечего показывать
 let loadedAt = null;
+// Номер таймера от setInterval, нужен, чтобы его остановить
+let timerId = null;
+
+function formatTime(date) {
+    return date.toLocaleTimeString('ru-RU');
+}
 
 // '2026-12-07' → '07.12.2026'
 function formatDate(isoDate) {
@@ -87,7 +95,10 @@ function showStatus(text, isError) {
 }
 
 async function loadQueue() {
+    // таймер уже запущен, так что следующая загрузка будет через REFRESH_MS от этого момента
+    const nextAt = new Date(Date.now() + REFRESH_MS);
     showStatus('Загружаем данные…', false);
+    refreshButton.disabled = true;
     try {
         const response = await fetch(`${SERVER_URL}/queue`);
         // fetch не считает ошибкой ответы 404 или 500, поэтому статус проверяем сами
@@ -101,7 +112,7 @@ async function loadQueue() {
 
         renderQueue(data.items);
         loadedAt = new Date();
-        showStatus(`Данные получены в ${loadedAt.toLocaleTimeString('ru-RU')}`, false);
+        showStatus(`Данные получены в ${formatTime(loadedAt)}, следующее обновление в ${formatTime(nextAt)}`, false);
     } catch (error) {
         // TypeError бросает сам fetch, когда сервер не запущен или нет сети
         const reason = error instanceof TypeError ? 'сервер не отвечает' : error.message;
@@ -109,12 +120,23 @@ async function loadQueue() {
 
         if (loadedAt === null) {
             showMessageRow('Нет данных');
-            showStatus(`Не удалось загрузить очередь: ${reason}`, true);
+            showStatus(`Не удалось загрузить очередь: ${reason}. Следующая попытка в ${formatTime(nextAt)}`, true);
         } else {
             // старые строки не стираем, только предупреждаем, что они могли устареть
-            showStatus(`Не удалось обновить: ${reason}. В таблице данные на ${loadedAt.toLocaleTimeString('ru-RU')}`, true);
+            showStatus(`Не удалось обновить: ${reason}. В таблице данные на ${formatTime(loadedAt)}, следующая попытка в ${formatTime(nextAt)}`, true);
         }
+    } finally {
+        refreshButton.disabled = false;
     }
 }
 
-loadQueue();
+// Загрузить прямо сейчас и заново запустить таймер:
+// после ручного обновления следующее автоматическое будет через 5 минут, а не раньше
+function refreshNow() {
+    clearInterval(timerId);
+    timerId = setInterval(loadQueue, REFRESH_MS);
+    loadQueue();
+}
+
+refreshButton.addEventListener('click', refreshNow);
+refreshNow();
